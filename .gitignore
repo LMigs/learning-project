@@ -1,0 +1,11 @@
+# Secrets & runtime files
+/private/.env
+
+# Node / vendor / build
+node_modules/
+vendor/
+.DS_Store
+
+# OS / IDE
+.vscode/
+*.log

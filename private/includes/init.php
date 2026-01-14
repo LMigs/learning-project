@@ -2,7 +2,14 @@
 // private/includes/init.php
 // Initializes each request (session, helpers, etc)
 
-require_once __DIR__ . '/functions.php';
+// Define a bootstrap constant used by include-only files as a guard.
+// This prevents those files from being executed directly by HTTP requests.
+define('APP_BOOTSTRAPPED', true);
+
+require_once __DIR__ . '/utils.php';
+require_once __DIR__ . '/email.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/session.php';
 
 session_set_cookie_params([
     'lifetime' => 0,

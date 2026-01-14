@@ -4,63 +4,88 @@
 
 require_once __DIR__ . '/../private/includes/init.php';
 
-requires_sign_in(false);
+requires_sign_in();
 
-$error = '';
+$class = '';
+$message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['email'] ?? '';
+    $email = strtolower(trim($_POST['email'] ?? ''));
     $password = $_POST['password'] ?? '';
     $c_password = $_POST['c_password'] ?? '';
 
     if ($password !== $c_password) {
-        $error = 'Passwords do not match.';
+        $class = 'error';
+        $message = 'Passwords do not match.';
     } else {
-        $result = sign_up($email, $password);
+        $result = (sign_up($email, $password));
         if ($result['success']) {
-            redirect_to('signin.php');
-        } else {
-            if ($result['error'] === 'Email already in use.') {
-                $error = $result['error'];
-            } else {
-                $error = 'An error occurred: ' . htmlspecialchars($result['error'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $class = 'success';
+            if (empty($result['verification_sent'])) {
+                redirect_to('signin.php');
             }
+        } else {
+            $class = 'error';
         }
+        $message = $result['message'] ?? 'An error occurred.';
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <?php include __DIR__ . '/../private/includes/templates/header.php'; ?>
+    <?php include __DIR__ . '/../private/templates/header.php'; ?>
 
     <main>
-        <h2>Sign Up</h2>
+        <section>
+            <div class="card">
+                <h1>Sign Up</h1>
+                <p class="muted">Please enter your details to create an account.</p>
 
-        <?php if (! empty($error)): ?>
-            <div class="error"><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></div>
-        <?php endif; ?>
+                <?php if (!empty($message)): ?>
+                    <div class="<?= htmlspecialchars($class, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+                        <?= htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                    </div>
+                <?php endif; ?>
 
-        <form action="" method="POST">
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+                <form action="" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email"
+                            value="<?= isset($email) ? htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '' ?>"
+                            required>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" minlength="7" maxlength="15" required>
+                    </div>
 
-            <label for="c_password">Confirm Password:</label>
-            <input type="password" id="c_password" name="c_password" minlength="7" maxlength="15" required>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" minlength="6" maxlength="12" required>
+                    </div>
 
-            <button type="submit">Sign Up</button>
-        </form>
+                    <div class="form-group">
+                        <label for="c_password">Confirm Password:</label>
+                        <input type="password" id="c_password" name="c_password" minlength="6" maxlength="12" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Sign Up" class="primary">
+                    </div>
+                </form>
+            </div>
+        </section>
     </main>
+
+    <?php include __DIR__ . '/../private/templates/footer.php'; ?>
 </body>
+
 </html>
 <script>
     // Client-side validation for password confirmation
