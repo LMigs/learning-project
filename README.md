@@ -1,36 +1,32 @@
-# Projeto de Aprendizado Web
+# User Authentication and Web Learning Project
 
-Este projeto foi criado com o objetivo de **aprender e praticar desenvolvimento web**, utilizando HTML, CSS, JavaScript, PHP e MySQL.
+This project was created with the objective of **building an authentication and verification system** and **learning and practicing web development**, using HTML, CSS, JavaScript, PHP and MySQL.
 
-Atualmente, o projeto contém páginas funcionais com frontend estático e backend em PHP conectado ao banco de dados.
-
----
-
-## Tecnologias utilizadas
-
-- HTML
-- PHP
-- MySQL
-- JavaScript
-- CSS
+Currently, the project contains functional pages with a static frontend and a PHP backend connected to the database.
 
 ---
 
-## Funcionalidades implementadas
+## Technologies used
 
-- Estrutura básica das páginas
-- Frontend em CSS e JS
-- Mudança de tema (claro e escuro) opcional e automática
-- Backend em PHP
-- Conexão com banco de dados MySQL
-- Operações básicas com o banco de dados
-- Validação de dados no servidor
+* HTML
+* PHP
+* MySQL
+* JavaScript
+* CSS
 
 ---
 
-## Funcionalidades em desenvolvimento
+## Implemented features
 
-- Estilização com CSS
-- Melhor organização do código
-- Melhorias na segurança
-- Envio de E-mail de confirmação
+* Frontend in CSS and JS
+* Optional and automatic theme switching (light and dark)
+* Code fragmentation for maintanability
+* Basic database operations improvement
+* Server-side data validation improvement
+* Improved error handling
+
+---
+
+## Features in development
+
+* Sending confirmation emails
